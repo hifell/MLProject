@@ -493,12 +493,14 @@ val_fusion.pt
 
 **Audit menemukan bahwa concat MLP dan gated fusion tidak dilatih dengan hyperparameter yang sama: learning rate 1e-3 versus 5e-4, dan maksimum epoch 60 versus 50. Supaya perbandingan benar-benar apples-to-apples, keduanya dilatih ulang pada lima seed yang sama dengan learning rate dan maksimum epoch yang disamakan.**
 
-| **Setting** | **Concat mean ± std** | **Gated mean ± std** | **Selisih mean** |
-| --- | --- | --- | --- |
-| **LR 5e-4, max epoch 50 (protokol sama)** | **0,719897 ± 0,004146** | **0,730068 ± 0,004460** | **+0,010172** |
-| **LR 1e-3, max epoch 60 (setting masing-masing)** | **0,718296 ± 0,001812** | **—** | — |
+| **Setting** | **Concat mean ± std** | **Gated mean ± std** | **Selisih mean** | **Gated menang** |
+| --- | --- | --- | --- | --- |
+| **LR 5e-4, max epoch 50 (protokol sama)** | **0,719897 ± 0,004146** | **0,730068 ± 0,004460** | **+0,010172** | **5 / 5** |
+| **LR 1e-3, max epoch 60 (protokol sama)** | **0,718296 ± 0,001812** | **0,724446 ± 0,004813** | **+0,006150** | **4 / 5** |
 
-**Hasil per seed pada protokol sama (LR 5e-4, max epoch 50):**
+Kedua baris adalah setting yang benar-benar dicocokkan: pada masing-masing baris, concat dan gated memakai learning rate, maksimum epoch, patience, batch size, dan weight decay yang identik, dilatih pada lima seed yang sama (42–46). Baris pertama adalah setting default gated; baris kedua adalah setting default concat. Menjalankan keduanya berarti advantage gated diuji dua kali, bukan sekali.
+
+**Hasil per seed pada setting LR 5e-4, max epoch 50:**
 
 | **Seed** | **Concat F1** | **Gated F1** | **Selisih** |
 | --- | --- | --- | --- |
@@ -508,11 +510,11 @@ val_fusion.pt
 | **45** | **0,721023** | **0,728588** | **+0,007565** |
 | **46** | **0,719574** | **0,736344** | **+0,016769** |
 
-**Jawaban atas pertanyaannya: keunggulan Gated atas Concat BERTAHAN setelah learning rate disamakan.** Selisih rerata 0,010172 setara 2,4 kali pooled standard deviation, dan **Gated menang pada kelima seed** (paired comparison 5 dari 5). Jadi selisihnya bukan artefak learning rate; penjelasan yang tersisa adalah arsitektur gate itu sendiri.
+**Jawaban atas pertanyaannya: keunggulan Gated atas Concat BERTAHAN setelah learning rate disamakan.** Pada setting LR 5e-4, selisih rerata 0,010172 setara 2,4 kali pooled standard deviation, dan **Gated menang pada kelima seed** (paired comparison 5 dari 5). Pada setting LR 1e-3 selisihnya mengecil jadi 0,006150 dengan Gated menang 4 dari 5 seed. Jadi keunggulannya bukan artefak learning rate pada learning rate mana pun yang diuji; penjelasan yang tersisa adalah arsitektur gate itu sendiri. Namun besarnya bergantung pada setting, jadi klaim selisih yang aman adalah rentang +0,006 sampai +0,010, bukan satu angka tunggal.
 
-**Angka yang dipakai di laporan tetap 0,7183 untuk concat (setting LR 1e-3, max epoch 60), karena itu setting checkpoint baseline historis dan perbandingan protokol sama dipakai sebagai uji robustness, bukan sebagai angka headline. Selisih yang boleh diklaim terhadap concat adalah +0,0102 (protokol sama) atau +0,0118 (setting masing-masing), dan yang lebih kaku adalah yang +0,0102.**
+**Angka yang dipakai di laporan tetap 0,7183 untuk concat (setting LR 1e-3, max epoch 60), karena itu setting checkpoint baseline historis dan perbandingan protokol sama dipakai sebagai uji robustness, bukan sebagai angka headline. Selisih yang boleh diklaim terhadap concat adalah +0,0102 (protokol sama, LR 5e-4) atau +0,0118 (setting masing-masing), dan yang lebih kaku adalah yang +0,0102.**
 
-**Berkas bukti: `audit/matched_protocol_comparison.csv` (per seed) dan `audit/matched_protocol_summary.json` (ringkasan).**
+**Berkas bukti: `audit/matched_protocol_comparison.csv` (per seed, dua setting) dan `audit/matched_protocol_summary.json` (ringkasan per setting lengkap dengan per-seed delta).**
 
 **Pertanyaan yang dijawab: apakah selisih Gated terhadap Concat bertahan setelah learning rate disamakan. Kalau tidak bertahan, klaim "gate lebih baik" harus diturunkan menjadi "gate setara dengan concat pada setting yang sama".**
 

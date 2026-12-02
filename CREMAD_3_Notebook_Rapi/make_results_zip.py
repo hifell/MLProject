@@ -38,7 +38,7 @@ for split in ['train_kaggle.csv','val_kaggle.csv','test_kaggle.csv']:
 
 # 6. Audit + perbandingan protokol sama
 for rel in ['audit_findings.json','matched_protocol_comparison.csv','matched_protocol_summary.json',
-            'concat_matched_lr5e-4.csv','audit_report.md']:
+            'matched_protocol_summary.csv','concat_matched_lr5e-4.csv','audit_report.md']:
     items.append((f'audit/{rel}', BASE/'audit'/rel))
 
 # Manifest ditulis DULU tanpa hash dirinya sendiri, lalu dimasukkan ke ZIP.

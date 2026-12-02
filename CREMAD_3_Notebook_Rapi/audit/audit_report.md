@@ -54,11 +54,16 @@
 
 ## §2. Perbandingan dengan protokol yang sama
 
-**Setup:** concat MLP dan gated fusion dilatih pada embedding, split, dan statistik normalisasi yang sama; hanya learning rate dan maksimum epoch yang disamakan di antara keduanya.
+**Setup:** concat MLP dan gated fusion dilatih pada embedding, split, dan statistik normalisasi yang sama. Hyperparameter yang disamakan: **LR 5e-4, maksimum epoch 50, patience 10, batch size 128, weight decay 1e-3**.
 
-**Setup:** concat MLP dan gated fusion dilatih pada embedding, split, dan statistik normalisasi yang sama. Hyperparameter yang disamakan: **LR 5e-4, maksimum epoch 50, patience 10, batch size 128, weight decay 1e-3**. (Versi LR 1e-3 / max epoch 60 untuk concat sudah diketahui dari run sebelumnya: 0,7183 ± 0,0018.)
+**Dua setting dijalankan, masing-masing dengan hyperparameter identik untuk concat dan gated, pada lima seed yang sama (42–46):**
 
-**Hasil pada LR 5e-4, max epoch 50 (5 seed, identik untuk keduanya):**
+| Setting | Concat mean ± std | Gated mean ± std | Selisih mean | Gated menang |
+| --- | --- | --- | --- | --- |
+| LR 5e-4, max epoch 50 (default gated) | 0,719897 ± 0,004146 | 0,730068 ± 0,004460 | +0,010172 | 5 / 5 |
+| LR 1e-3, max epoch 60 (default concat) | 0,718296 ± 0,001812 | 0,724446 ± 0,004813 | +0,006150 | 4 / 5 |
+
+**Hasil per seed pada LR 5e-4, max epoch 50:**
 
 | Seed | Concat MLP F1 | Gated F1 | Selisih |
 | --- | --- | --- | --- |
@@ -69,9 +74,9 @@
 | 46 | 0,719574 | 0,736344 | +0,016769 |
 | **Rerata** | **0,719897 ± 0,004146** | **0,730068 ± 0,004460** | **+0,010172** |
 
-**Kesimpulan setelah dikoreksi: keunggulan Gated atas Concat BERTAHAN setelah learning rate disamakan.** Selisih rerata 0,010172 adalah 2,4 kali pooled standard deviation, dan **Gated menang pada kelima seed** (paired comparison, 5 dari 5).
+**Kesimpulan setelah dikoreksi: keunggulan Gated atas Concat BERTAHAN setelah learning rate disamakan.** Pada LR 5e-4 selisih rerata 0,010172 adalah 2,4 kali pooled standard deviation dengan Gated menang 5 dari 5 seed. Pada LR 1e-3 selisihnya mengecil ke 0,006150 dan Gated menang 4 dari 5. Keunggulan bertahan di kedua learning rate yang diuji, jadi bukan artefak learning rate.
 
-Jadi selisihnya **bukan** artefak learning rate. Yang tersisa sebagai penjelasan adalah arsitektur gate itu sendiri. Klaim "Gated Fusion Fusion lebih baik dari Concatenation" tetap berdiri, dengan angka yang lebih kaku: **+0,0102 poin persentase Macro F1, bukan +0,0118**.
+Yang tersisa sebagai penjelasan adalah arsitektur gate itu sendiri. Klaim "Gated Fusion lebih baik dari Concatenation" tetap berdiri, dengan angka yang lebih kaku: **+0,0102 poin persentase Macro F1, bukan +0,0118**. Karena besarnya bergantung pada setting, rentang yang aman untuk diklaim adalah **+0,006 sampai +0,010**.
 
 **Catatan:** concat pada LR 5e-4 (0,7199) ternyata sedikit di bawah concat pada LR 1e-3 (0,7183 rerata, tapi dengan max epoch 60 dan selisih yang sangat dekat). Perbandingan headline tetap memakai rerata concat LR 1e-3 (0,7183) sebagai pembanding karena itu setting yang dipakai checkpoint baseline historis, dan perbandingan matched-protokol dipakai untuk menguji apakah selisih gated berasal dari setting.
 

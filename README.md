@@ -26,6 +26,19 @@ Hasil pada validation set (1.133 klip, actor-independent). Metrik utama: Macro F
 Model yang ditetapkan untuk evaluasi final test: **Gated Feature Fusion, seed 42,
 epoch 5** (`CREMAD_3_Notebook_Rapi/CREMAD-Fusion-Project/checkpoints/fusion_comparison/gated_feature_best.pt`).
 
+### Perbandingan dengan protokol identik
+
+Concat dan Gated dilatih ulang pada hyperparameter yang sama persis, lima seed (42–46):
+
+| Setting | Concat | Gated | Selisih | Gated menang |
+| --- | --- | --- | --- | --- |
+| LR 5e-4, max epoch 50 | 0,719897 ± 0,004146 | 0,730068 ± 0,004460 | +0,010172 | 5 / 5 |
+| LR 1e-3, max epoch 60 | 0,718296 ± 0,001812 | 0,724446 ± 0,004813 | +0,006150 | 4 / 5 |
+
+Keunggulan Gated bertahan di kedua learning rate, jadi bukan artefak learning rate.
+Karena besarnya bergantung pada setting, selisih yang aman diklaim adalah rentang
++0,006 sampai +0,010 poin persentase Macro F1.
+
 ## Catatan metodologis
 
 Semua angka di atas dipilih memakai validation set, sehingga bersifat optimistis terhadap
