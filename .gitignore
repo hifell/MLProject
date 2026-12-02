@@ -1,0 +1,22 @@
+# Dataset dan artefak besar yang bisa di-regenerate
+cremad_fusion_complete.zip
+CREMAD_3_Notebook_Rapi.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Log & cache
+*.log
+.cache/

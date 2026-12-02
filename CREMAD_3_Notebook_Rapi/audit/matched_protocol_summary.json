@@ -1,0 +1,44 @@
+{
+  "setting": "LR 5e-4, max_epoch 50, patience 10, batch 128, wd 1e-3 (identik concat & gated)",
+  "split": "5105 train / 1133 val, speaker-independent",
+  "normalization": "train-only stats, identical byte-for-byte",
+  "concat_mean": 0.7198967316316682,
+  "concat_std": 0.004146260173927248,
+  "gated_mean": 0.7300684223483389,
+  "gated_std": 0.004459972802582818,
+  "delta_mean": 0.010171690716670678,
+  "gated_wins_seeds": 5,
+  "n_seeds": 5,
+  "per_seed": [
+    {
+      "seed": 42,
+      "val_macro_f1": 0.7165542342644508,
+      "f1": 0.7260882908347042,
+      "delta": 0.009534056570253413
+    },
+    {
+      "seed": 43,
+      "val_macro_f1": 0.7263138394199213,
+      "f1": 0.726357936286037,
+      "delta": 4.409686611561714e-05
+    },
+    {
+      "seed": 44,
+      "val_macro_f1": 0.7160183184565363,
+      "f1": 0.7329639435580205,
+      "delta": 0.01694562510148423
+    },
+    {
+      "seed": 45,
+      "val_macro_f1": 0.7210229238732463,
+      "f1": 0.7285881000940874,
+      "delta": 0.0075651762208410744
+    },
+    {
+      "seed": 46,
+      "val_macro_f1": 0.7195743421441864,
+      "f1": 0.7363438409688454,
+      "delta": 0.016769498824659057
+    }
+  ]
+}
